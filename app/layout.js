@@ -5,7 +5,7 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./globals.css";
 
 export const metadata = {
-  title: "Mchengeti Security Services | Zvishavane, Zimbabwe",
+  title: "Mchengeti Security Services",
   description:
     "Guarding, rapid response, alarm monitoring and CCTV in Zvishavane, Zimbabwe. Contact Mchengeti’s 24-hour control room in Mandava.",
   icons: { icon: "/favicon.ico" },
