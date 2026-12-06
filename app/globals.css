@@ -443,11 +443,16 @@ p {
     transparent 95%
   );
 }
-.portrait img {
+.portrait img,
+.portrait canvas {
   display: block;
   height: 100%;
   width: 100%;
   filter: saturate(0.92);
+}
+.portrait canvas {
+  position: absolute;
+  inset: 0;
 }
 .personnel-tag {
   position: absolute;
