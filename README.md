@@ -23,9 +23,24 @@ Edit [the company and service data](lib/company.js) to update contacts, coverage
 
 ## Enquiries
 
-The form posts to `/api/enquiries`. The Node.js route validates the fields and saves each accepted enquiry as a separate JSON file in `.data/enquiries/`. The directory is private, outside the public assets, and excluded from Git. A successful submission means the server has saved the message.
+The form posts to `/api/enquiries`. The route in [app/api/enquiries/route.js](app/api/enquiries/route.js) validates the fields and emails each enquiry to the control room through [Resend](https://resend.com). The email's reply-to is the visitor's address, so the team can answer by replying. A successful submission means Resend accepted the email.
 
-For hosting, set `MCHENGETI_ENQUIRY_DIR` to a writable persistent volume or replace the storage step in [the enquiry route](app/api/enquiries/route.js) with the client’s database or mail integration. Email notifications require a delivery integration. Temporary and read-only serverless filesystems are unsuitable for retaining enquiries.
+### Set up Resend on Vercel
+
+1. Create a Resend account and an API key with sending access at <https://resend.com/api-keys>.
+2. In Vercel, open the project → **Settings → Environment Variables** and add:
+   - `RESEND_API_KEY`: the key from step 1.
+   - `ENQUIRY_TO_EMAIL`: the inbox that should receive enquiries (comma-separate several).
+   - `ENQUIRY_FROM_EMAIL` (optional): the sender, such as `Mchengeti Website <enquiries@yourdomain.co.zw>`. The domain must be verified in Resend under **Domains**.
+3. Redeploy so the new variables take effect.
+
+Until a domain is verified, leave `ENQUIRY_FROM_EMAIL` unset. Resend then sends from `onboarding@resend.dev`, which only delivers to the email address the Resend account was created with, so set `ENQUIRY_TO_EMAIL` to that address while testing.
+
+If delivery fails, the visitor sees an error asking them to try again, and the reason is logged under the deployment's **Logs** in Vercel. See [.env.example](.env.example) for all variables.
+
+### Local development
+
+Without `RESEND_API_KEY`, enquiries are saved as JSON files in `.data/enquiries/` (excluded from Git), or in `MCHENGETI_ENQUIRY_DIR` if set. To test email locally, put the variables in `.env.local`.
 
 ## Motion and artwork
 
