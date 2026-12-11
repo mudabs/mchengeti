@@ -1787,20 +1787,15 @@ footer {
   html {
     scroll-behavior: auto;
   }
-  .away-slide,
-  .away-slide.is-active {
-    transition: none;
-  }
+  /* Slides still change on their own with a plain cross-fade; only the
+     zoom and the caption rise are turned off. The progress bar is the
+     slide timer, so it keeps running. */
   .away-slide.is-active img,
-  .away-caption > *,
-  .away-bar.now i {
+  .away-caption > * {
     animation: none;
   }
   .away-slide img {
     transform: none;
-  }
-  .away-bar.now i {
-    transform: scaleX(1);
   }
   .intro-track {
     height: var(--stage-height);

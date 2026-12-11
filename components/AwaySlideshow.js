@@ -10,27 +10,17 @@ export default function AwaySlideshow() {
   const root = useRef(null);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false); // the pause button
-  const [held, setHeld] = useState(false); // hover or keyboard focus
   const [visible, setVisible] = useState(false);
-  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduced(media.matches);
-    sync();
-    media.addEventListener("change", sync);
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), {
       threshold: 0.25,
     });
     io.observe(root.current);
-    return () => {
-      media.removeEventListener("change", sync);
-      io.disconnect();
-    };
+    return () => io.disconnect();
   }, []);
 
-  // With reduced motion the slides only change when the visitor asks.
-  const playing = !paused && !held && visible && !reduced;
+  const playing = !paused && visible;
   const go = (n) => setIndex((n + slides.length) % slides.length);
   const current = slides[index];
 
@@ -70,12 +60,6 @@ export default function AwaySlideshow() {
           role="region"
           aria-roledescription="carousel"
           aria-label="While you’re away"
-          onMouseEnter={() => setHeld(true)}
-          onMouseLeave={() => setHeld(false)}
-          onFocus={() => setHeld(true)}
-          onBlur={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget)) setHeld(false);
-          }}
         >
           <div className="away-frame">
             <div className="away-stage">
@@ -155,15 +139,13 @@ export default function AwaySlideshow() {
               >
                 <ChevronLeft size={18} />
               </button>
-              {!reduced && (
-                <button
-                  type="button"
-                  onClick={() => setPaused((p) => !p)}
-                  aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-                >
-                  {paused ? <Play size={16} /> : <Pause size={16} />}
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => setPaused((p) => !p)}
+                aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+              >
+                {paused ? <Play size={16} /> : <Pause size={16} />}
+              </button>
               <button
                 type="button"
                 onClick={() => go(index + 1)}
