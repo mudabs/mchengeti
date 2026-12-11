@@ -1,3 +1,4 @@
+import AnnouncementBar from "../components/AnnouncementBar";
 import Header, { Brand } from "../components/Header";
 import Hero from "../components/Hero";
 import SiteContent from "../components/SiteContent";
@@ -6,6 +7,7 @@ import { ArrowUp } from "lucide-react";
 export default function Home() {
   return (
     <>
+      <AnnouncementBar />
       <Header />
       <main id="main">
         <Hero />
