@@ -19,6 +19,7 @@ import {
   services,
   testimonials,
 } from "../lib/company";
+import AwaySlideshow from "./AwaySlideshow";
 
 function EnquiryForm({ selected, setSelected, status, setStatus }) {
   const busy = useRef(false);
@@ -214,6 +215,7 @@ export default function SiteContent() {
           </div>
         </div>
       </section>
+      <AwaySlideshow />
       <section id="about" className="section about">
         <div className="container about-grid">
           <div>
