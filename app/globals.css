@@ -1763,6 +1763,26 @@ footer {
     margin-left: auto;
   }
 }
+.away-intro {
+  max-width: 520px;
+  padding-bottom: 3px;
+}
+.away-motto {
+  display: grid;
+  gap: 2px;
+  margin-top: 14px;
+  padding-left: 12px;
+  border-left: 2px solid var(--lime);
+  font: 600 12px/1.5 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+@media (max-width: 720px) {
+  .away-intro {
+    margin-top: 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

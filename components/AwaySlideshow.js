@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { awayScenes as slides } from "../lib/company";
 
-const SLIDE_MS = 7000;
+const SLIDE_MS = 5000;
 
 export default function AwaySlideshow() {
   const root = useRef(null);
@@ -49,10 +49,20 @@ export default function AwaySlideshow() {
           <h2 id="away-title">
             Leave it with us<span>.</span>
           </h2>
-          <p>
-            Whether the family is off on holiday or the factory has closed for
-            the night, a Mchengeti guard stays on watch until you return.
-          </p>
+          <div className="away-intro">
+            <p>
+              You sleep soundly through the night and enjoy your holiday in
+              peace for one simple reason: you left your property with security
+              you can trust. When Mchengeti guards are in charge, families and
+              managers alike can truly switch off, knowing we are watching over
+              and protecting their wealth around the clock.
+            </p>
+            <p className="away-motto">
+              <span>Your wealth, our protection.</span>
+              <span lang="sn">Pfuma yenyu, chengetedzo yedu.</span>
+              <span lang="nd">Inotho yenu, isivikelo sethu.</span>
+            </p>
+          </div>
         </div>
 
         <div
