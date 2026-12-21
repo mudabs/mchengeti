@@ -2,6 +2,7 @@ import AnnouncementBar from "../components/AnnouncementBar";
 import Header, { Brand } from "../components/Header";
 import Hero from "../components/Hero";
 import SiteContent from "../components/SiteContent";
+import SocialLinks from "../components/SocialLinks";
 import { ArrowUp } from "lucide-react";
 
 export default function Home() {
@@ -19,6 +20,7 @@ export default function Home() {
           <span>
             © {new Date().getUTCFullYear()} Mchengeti Security Services
           </span>
+          <SocialLinks />
           <a href="#overview">
             Back to top <ArrowUp size={15} />
           </a>
