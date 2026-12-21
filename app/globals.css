@@ -1040,7 +1040,8 @@ footer {
 }
 .social-links {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 0 20px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1056,6 +1057,15 @@ footer {
 .social-links a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+@media (max-width: 960px) {
+  .footer-inner {
+    flex-wrap: wrap;
+  }
+  .social-links {
+    order: 2;
+    width: 100%;
+  }
 }
 .detail-dialog {
   padding: 0;
@@ -1458,8 +1468,9 @@ footer {
     flex-wrap: wrap;
   }
   .social-links {
-    order: 2;
-    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    column-gap: 32px;
   }
   .footer-inner > span {
     order: 3;
