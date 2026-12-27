@@ -1,7 +1,5 @@
 import "@fontsource-variable/dm-sans/wght.css";
-import "@fontsource/barlow-condensed/latin-700.css";
-import "@fontsource/barlow-condensed/latin-700-italic.css";
-import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource-variable/source-serif-4/wght.css";
 import "./globals.css";
 
 export const metadata = {

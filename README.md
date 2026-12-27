@@ -2,7 +2,7 @@
 
 **Live site: [mchengeti.vercel.app](https://mchengeti.vercel.app)**
 
-[![The Mchengeti Security Services homepage](docs/screenshot.jpg)](https://mchengeti.vercel.app)
+[Review the staging homepage](docs/homepage-review.md) · [Original homepage screenshot](docs/screenshot.jpg)
 
 The website for Mchengeti Security Services, a private security company in Mandava, Zvishavane, Zimbabwe. It gives homes and businesses one place to:
 

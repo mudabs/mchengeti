@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 import { company } from "../lib/company";
 
 const links = [
   ["overview", "Overview"],
-  ["services", "Services"],
-  ["about", "About us"],
+  ["promise", "Our Promise"],
+  ["services", "Our Protection"],
+  ["about", "About Us"],
 ];
 
 export function Brand() {
@@ -86,6 +87,9 @@ export default function Header() {
               {label}
             </a>
           ))}
+          <a className="expansion" href="#harare" onClick={() => setOpen(false)}>
+            Harare Expansion
+          </a>
         </nav>
         <div className="header-actions">
           <a
@@ -93,7 +97,7 @@ export default function Header() {
             href="#enquiry"
             onClick={() => setOpen(false)}
           >
-            Make an enquiry <ArrowUpRight size={15} />
+            Get in Touch
           </a>
           <button
             ref={menuRef}

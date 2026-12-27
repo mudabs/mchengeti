@@ -4,22 +4,45 @@ import { useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
+  BellRing,
+  Cctv,
   Check,
-  Crosshair,
+  ClipboardCheck,
+  Info,
   MapPin,
-  Phone,
   MessageCircle,
-  ShieldCheck,
+  Phone,
+  UsersRound,
   X,
 } from "lucide-react";
-import {
-  additionalServices,
-  company,
-  guardingServices,
-  services,
-  testimonials,
-} from "../lib/company";
-import AwaySlideshow from "./AwaySlideshow";
+import { company, services, testimonials } from "../lib/company";
+
+const protectionGroups = [
+  {
+    icon: UsersRound,
+    title: "Trusted Gate & Estate Presence",
+    copy: "Courteous, vetted guards who greet your family and guests warmly while keeping unwanted visitors out.",
+    serviceIds: ["standing-guards", "armed-guards", "canine-services"],
+  },
+  {
+    icon: BellRing,
+    title: "24/7 Alarm & Rapid Response",
+    copy: "Instant local backup stationed right here in Zvishavane—and soon Harare—ready to act in minutes.",
+    serviceIds: ["rapid-response", "alarm-systems"],
+  },
+  {
+    icon: Cctv,
+    title: "Smart Eyes on Your Property",
+    copy: "Discreet CCTV and access control set up so you never have to micromanage your own security.",
+    serviceIds: ["cctv-surveillance", "access-control"],
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Tailored Property Assessments",
+    copy: "We walk your home or business with you, spot vulnerabilities, and handle the entire security plan from day one.",
+    serviceIds: ["risk-assessment"],
+  },
+];
 
 function EnquiryForm({ selected, setSelected, status, setStatus }) {
   const busy = useRef(false);
@@ -149,79 +172,46 @@ export default function SiteContent() {
     <div className="content">
       <section id="services" className="section services">
         <div className="container">
-          <div className="section-eyebrow">
-            <i className="slashes">///</i> OUR SERVICES
-          </div>
-          <div className="section-intro">
-            <h2>
-              Security services<span>.</span>
-            </h2>
-            <p>
-              Arrange an on-site guard, connect your alarm to the control room
-              or request a security assessment for your property.
-            </p>
-          </div>
-          <div className="service-grid">
-            {guardingServices.map((s) => (
-              <button
-                className="service-card"
-                key={s.id}
-                onClick={() => open(s)}
-                aria-label={"View " + s.name.toLowerCase() + " details"}
-              >
-                <div className="card-picture">
-                  <img
-                    src={s.image}
-                    alt={s.alt}
-                    loading="lazy"
-                    width="1080"
-                    height="720"
-                  />
+          <div className="section-eyebrow">HOW WE SAFEGUARD YOUR LIFESTYLE</div>
+          <h2>Complete protection, quietly handled.</h2>
+          <p className="service-lead">
+            Behind your peace of mind is a disciplined team and 24/7 local
+            response tailored to your home or business.
+          </p>
+          <p className="service-promise">
+            We visit first, listen to what worries you, and recommend only what
+            your property needs.
+          </p>
+          <div className="protection-grid">
+            {protectionGroups.map(({ icon: Icon, title, copy, serviceIds }) => (
+              <article key={title}>
+                <Icon size={28} aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{copy}</p>
+                <div className="service-options">
+                  {services
+                    .filter((service) => serviceIds.includes(service.id))
+                    .map((service) => (
+                      <button
+                        type="button"
+                        key={service.id}
+                        aria-haspopup="dialog"
+                        onClick={() => open(service)}
+                      >
+                        {service.name}
+                        <ArrowUpRight size={16} aria-hidden="true" />
+                      </button>
+                    ))}
                 </div>
-                <div className="card-title">
-                  <h3>{s.name}</h3>
-                  <span className="round-arrow">
-                    <ArrowUpRight size={19} />
-                  </span>
-                </div>
-                <p>{s.summary}</p>
-              </button>
+              </article>
             ))}
-          </div>
-          <div className="additional-services">
-            <h3>Response, systems &amp; site assessments</h3>
-            <div className="service-thumbnails">
-              {additionalServices.map((service) => (
-                <button
-                  type="button"
-                  key={service.id}
-                  onClick={() => open(service)}
-                  aria-label={service.name}
-                >
-                  <img
-                    src={service.image}
-                    alt={service.alt}
-                    loading="lazy"
-                    width="960"
-                    height="640"
-                  />
-                  <span>
-                    {service.name}
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </span>
-                </button>
-              ))}
-            </div>
           </div>
         </div>
       </section>
-      <AwaySlideshow />
       <section id="about" className="section about">
         <div className="container about-grid">
           <div>
-            <div className="eyebrow">
-              <i className="slashes">///</i> ABOUT MCHENGETI
-            </div>
+            <div className="eyebrow">ABOUT MCHENGETI</div>
             <h2>
               Based in <em>{company.city}.</em>
             </h2>
@@ -242,10 +232,14 @@ export default function SiteContent() {
               {company.coverage.map((area) => (
                 <li key={area}>
                   {area}
-                  <Crosshair size={16} aria-hidden="true" />
+                  <Check size={16} aria-hidden="true" />
                 </li>
               ))}
             </ul>
+            <p id="harare">
+              <strong>Coming soon to Harare.</strong>{" "}
+              <a href="#enquiry">Register your interest</a>
+            </p>
             <a className="text-link coverage-more" href="#enquiry">
               Outside these areas? Ask the team <ArrowUpRight size={16} />
             </a>
@@ -293,9 +287,7 @@ export default function SiteContent() {
       >
         <div className="container">
           <div className="testimonial-heading">
-            <div className="section-eyebrow">
-              <i className="slashes">///</i> TESTIMONIALS
-            </div>
+            <div className="section-eyebrow">TESTIMONIALS</div>
             <h2 id="testimonials-title">What Our Clients Say</h2>
             <p>
               Trusted by homeowners, shop owners and businesses across
@@ -321,9 +313,7 @@ export default function SiteContent() {
       <section id="enquiry" className="section enquiry">
         <div className="container enquiry-grid">
           <div>
-            <div className="section-eyebrow">
-              <i className="slashes">///</i> CONTACT
-            </div>
+            <div className="section-eyebrow">CONTACT</div>
             <h2>
               Make an enquiry<span>.</span>
             </h2>
@@ -405,7 +395,7 @@ export default function SiteContent() {
           )}
           <div className="detail-content">
             <div className="section-eyebrow">
-              <ShieldCheck size={16} /> SERVICE DETAILS
+              <Info size={16} aria-hidden="true" /> SERVICE DETAILS
             </div>
             <h2 id="service-name">{detail.name}</h2>
             <p>{detail.description}</p>

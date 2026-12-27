@@ -19,9 +19,9 @@ Open the local address printed by Next.js. Use `npm run build` and `npm start` f
 
 The office address, telephone and WhatsApp numbers, motto, control-room hours and published services come from [Mchengeti Security](https://www.mchengeti.co.zw/). The original brief also requested dedicated armed posts and canine services. Their listings invite visitors to confirm availability with the company.
 
-Edit [the company and service data](../lib/company.js) to update contacts, coverage or the catalogue. Guarding entries use photo cards. Response, systems and assessment entries use photo thumbnails that open the service details. Both groups feed the enquiry dropdown and server validation.
+Edit [the company and service data](../lib/company.js) to update contacts, coverage or the catalogue. The catalogue feeds the service dialogs, enquiry dropdown and server validation. Each service ID belongs to a protection group in [SiteContent](../components/SiteContent.js).
 
-[The hero](../components/Hero.js) holds the three headline and portrait chapters. [The page sections](../components/SiteContent.js) hold the introduction, coverage and contact copy.
+Edit the opening text in [Hero](../components/Hero.js), the promise and three stories in [PromiseSection](../components/PromiseSection.js), and the protection groups, coverage and contact copy in [SiteContent](../components/SiteContent.js). The new [lifestyle photographs and prompts](homepage-photography.md) accompany the [homepage review checklist](homepage-review.md).
 
 ## Enquiries
 
@@ -44,9 +44,9 @@ If delivery fails, the visitor sees an error asking them to try again, and the r
 
 Without `RESEND_API_KEY`, enquiries are saved as JSON files in `.data/enquiries/` (excluded from Git), or in `MCHENGETI_ENQUIRY_DIR` if set. To test email locally, put the variables in `.env.local`.
 
-## Motion and artwork
+## Original motion and artwork (archived)
 
-The guard turns through 33 registered image frames as the visitor scrolls. The three angle controls also select the front, three-quarter and profile views. Reduced-motion mode keeps the opening pose still and allows manual view selection. The hero, form and service descriptions use locally served assets.
+The original homepage used 33 guard frames. The following notes document that earlier design and its sources. The staging homepage uses a static family photograph. The three angle controls also select the front, three-quarter and profile views. Reduced-motion mode keeps the opening pose still and allows manual view selection. The hero, form and service descriptions use locally served assets.
 
 - [React Three Fiber](https://github.com/pmndrs/react-three-fiber) renders the extruded floating glass shield with Three.js.
 - [Liquid Glass JS](https://github.com/dashersw/liquid-glass-js) supplies the rim-lighting approach adapted to the shield surface.
@@ -54,7 +54,7 @@ The guard turns through 33 registered image frames as the visitor scrolls. The t
 - [Liquid Logo](https://github.com/collidingScopes/liquid-logo) informs the edge-weighted metallic highlight on the shield.
 - [ShaderGradient](https://github.com/ruucm/shadergradient) supplies the positional three-colour gradient approach used in the glass shader.
 
-Adaptation credits and licences appear in [the third-party notices](THIRD-PARTY-NOTICES.txt).
+Adaptation credits and licences appear in [the third-party notices](../THIRD-PARTY-NOTICES.txt).
 
 The daylight photographs and guard portraits are generated illustrations of the services. The embroidered uniform mark follows the supplied M-shield. The light design pairs the original scroll sequence with residential and commercial settings and a site consultation photograph, drawing on the service organisation of [Guard-Alert](https://www.guardalert.co.zw/) and [Safeguard](https://www.safeguard.co.zw/).
 
