@@ -32,6 +32,10 @@ export default function PromiseSection() {
           protecting your home, business, or mine leaves your shoulders the
           moment you walk out the door.
         </p>
+        <p className="promise-meaning">
+          Mchengeti means Mgcini or Keeper. It is our name as well as our job
+          and we do it well!
+        </p>
         <div className="stories">
           {stories.map(({ title, photo, alt, copy }) => (
             <article key={photo}>

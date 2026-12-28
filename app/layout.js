@@ -5,10 +5,10 @@ import "./globals.css";
 export const metadata = {
   title: "Mchengeti Security Services",
   description:
-    "Guarding, rapid response, alarm monitoring and CCTV in Zvishavane, Zimbabwe. Contact Mchengeti’s 24-hour control room in Mandava.",
+    "Guarding, rapid response, alarm monitoring and CCTV in Zvishavane, Zimbabwe. Contact Mchengeti’s 24-hour control room on Masvingo Road.",
   icons: { icon: "/favicon.ico" },
 };
-export const viewport = { themeColor: "#fbfaf5", colorScheme: "light" };
+export const viewport = { themeColor: "#ffffff", colorScheme: "light" };
 
 export default function Layout({ children }) {
   return (

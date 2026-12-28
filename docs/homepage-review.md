@@ -1,8 +1,8 @@
 # Mchengeti homepage review
 
-Open [the staging homepage](http://127.0.0.1:3001/) and [the original homepage](http://127.0.0.1:3000/) on the development computer. Each runs in a separate Git worktree. The new branch is `staging/mchengeti-homepage`.
+Open [the staging homepage](http://127.0.0.1:3001/) and [the original homepage](http://127.0.0.1:3000/) on the development computer. Each runs in a separate Git worktree. The new branch is `preview/mchengeti-homepage`.
 
-If the staging server has stopped, run `npm run dev -- --hostname 127.0.0.1 --port 3001` in the Mchengeti-staging folder.
+If the staging server has stopped, run `npm run dev -- --hostname 127.0.0.1 --port 3001` in the Mchengeti-preview folder.
 
 ## Review against the client brief
 
@@ -11,9 +11,13 @@ If the staging server has stopped, run `npm run dev -- --hostname 127.0.0.1 --po
 - [ ] [The Mchengeti Promise](http://127.0.0.1:3001/#promise) follows the introduction directly. Check “Your wealth is safe. Go enjoy your life.” and the paragraph about homes, businesses and mines.
 - [ ] All three stories have their own photo and full copy. Look for Restful Nights at Home, Carefree Family Holidays and Off-the-Clock Business Owners.
 - [ ] [Our Protection](http://127.0.0.1:3001/#services) opens with “HOW WE SAFEGUARD YOUR LIFESTYLE” and “Complete protection, quietly handled.” The local 24/7 response introduction comes next.
-- [ ] “We visit first, listen to what worries you, and recommend only what your property needs.” appears immediately before the four groups below.
+- [ ] “We visit your site, listen to your needs, and assess the space to recommend the best value option—giving you maximum benefit.” appears immediately before the four groups below.
 - [ ] Select any of the eight services, then choose “Enquire about this service”. Check the selected service in [the enquiry form](http://127.0.0.1:3001/#enquiry). No submission is needed.
-- [ ] [Harare expansion](http://127.0.0.1:3001/#harare) is described as coming soon. The coverage section still lists Zvishavane and Mandava.
+- [ ] [Harare expansion](http://127.0.0.1:3001/#harare) is described as coming soon. The control room address reads 6 Masvingo Road, Zvishavane.
+
+- [ ] Check the grey and white panels, amber phone numbers, service buttons and quotation marks.
+- [ ] Check for Mgcini or Keeper in the promise and company sections and the calm, seated dog in Canine services.
+- [ ] Check the separate name fields, phone, email, property address or area, property type, multiple services and optional additional information.
 
 | Service group | Available details |
 | --- | --- |

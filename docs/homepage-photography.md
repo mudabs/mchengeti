@@ -17,3 +17,9 @@ Create one original photorealistic editorial lifestyle photograph, warm natural 
 ## [closing-time.webp](../public/images/lifestyle/closing-time.webp)
 
 Create one original photorealistic editorial lifestyle photograph, warm natural skin tones, rich foliage greens, ivory and touches of mustard, candid Zimbabwean life. Authentically lived in, high-end documentary photography, not posed. Single borderless image edge to edge. No words, logos, graphics, watermark, guards, UI, or collage. Landscape 2:1 photo. At closing time at her small elegant bakery in a Zimbabwean town, a smiling Black Zimbabwean woman entrepreneur in her thirties with neatly tied back braids, an ivory cotton blouse and dark green apron steps outside, holding the door handle to pull the glass shop door closed. She is looking happily off camera to the right. Medium shot, her face near centre with space above, clear natural expression. Warmly illuminated bread shelves behind glass to the left, shaded arcade with a softly blurred leafy street at right in late afternoon golden light. No signs, no lettering, nobody else.
+
+## [Canine handler](../public/images/canine-handler.webp)
+
+The built-in image generation tool adapted the existing canine-services.webp portrait using this prompt.
+
+Extend this Mchengeti photograph into an original landscape 3:2 professional editorial photograph. Zoom out enough to show the entire calm German shepherd sitting upright on its haunches on the grass immediately beside the same kneeling Zimbabwean handler on the left holding its slack leash. Show all front paws and sitting hind legs, dog's whole head, handler's whole head and boots. Retain exact black uniform, MCHENGETI name patch, white M shield, outdoor Zimbabwean hillside, warm light and natural colours. Leave generous breathing room top and bottom. No extra people, no added text or graphics.

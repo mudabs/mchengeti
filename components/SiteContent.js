@@ -15,7 +15,7 @@ import {
   UsersRound,
   X,
 } from "lucide-react";
-import { company, services, testimonials } from "../lib/company";
+import { company, propertyTypes, services, testimonials } from "../lib/company";
 
 const protectionGroups = [
   {
@@ -50,10 +50,16 @@ function EnquiryForm({ selected, setSelected, status, setStatus }) {
     e.preventDefault();
     if (busy.current) return;
     const form = e.currentTarget;
+    if (!selected.length) {
+      setStatus("missing-service");
+      form.elements.namedItem("services")[0].focus();
+      return;
+    }
     busy.current = true;
     setStatus("sending");
     try {
-      const payload = Object.fromEntries(new FormData(form));
+      const fields = new FormData(form);
+      const payload = { ...Object.fromEntries(fields), services: selected };
       const response = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -61,7 +67,7 @@ function EnquiryForm({ selected, setSelected, status, setStatus }) {
       });
       if (!response.ok) throw new Error("Submission failed");
       form.reset();
-      setSelected("");
+      setSelected([]);
       setStatus("success");
     } catch {
       setStatus("error");
@@ -88,56 +94,63 @@ function EnquiryForm({ selected, setSelected, status, setStatus }) {
     <form className="enquiry-form" onSubmit={submit}>
       <div className="form-row">
         <label>
-          Your name
-          <input
-            name="name"
-            required
-            autoComplete="name"
-            placeholder="Full name"
-            maxLength={100}
-            pattern=".*\S.*"
-          />
+          First name
+          <input name="firstName" required autoComplete="given-name" maxLength={80} pattern=".*\S.*" />
+        </label>
+        <label>
+          Surname
+          <input name="surname" required autoComplete="family-name" maxLength={80} pattern=".*\S.*" />
+        </label>
+      </div>
+      <div className="form-row">
+        <label>
+          Phone number
+          <input type="tel" name="phone" required autoComplete="tel"
+            placeholder="+263 77 123 4567" maxLength={30}
+            pattern="(?=(?:[^0-9]*[0-9]){7,15}[^0-9]*$)\+?[0-9 \(\)\-]+"
+            title="Enter 7 to 15 digits, including the area or country code." />
         </label>
         <label>
           Email address
-          <input
-            type="email"
-            name="email"
-            required
-            autoComplete="email"
-            placeholder="you@example.com"
-            maxLength={254}
-          />
+          <input type="email" name="email" required autoComplete="email"
+            placeholder="you@example.com" maxLength={254} />
         </label>
       </div>
-      <label>
-        Service of interest
-        <select
-          name="service"
-          value={selected}
-          onChange={(e) => setSelected(e.target.value)}
-          required
-        >
-          <option value="" disabled>
-            Select a service
-          </option>
-          {services.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.name}
-            </option>
+      <div className="form-row">
+        <label>
+          Property address or area
+          <input name="address" required maxLength={200} pattern=".*\S.*" />
+        </label>
+        <label>
+          Type of property
+          <select name="propertyType" required defaultValue="">
+            <option value="" disabled>Select a property</option>
+            {propertyTypes.map(type => <option key={type}>{type}</option>)}
+          </select>
+        </label>
+      </div>
+      <fieldset className="service-choices">
+        <legend>Services required (select one or more)</legend>
+        <div>
+          {[...services, { id: "general", name: "General enquiry" }].map(({ id, name }) => (
+            <label key={id}>
+              <input type="checkbox" name="services" value={id}
+                checked={selected.includes(id)}
+                onChange={e => setSelected(e.target.checked
+                  ? [...selected, id]
+                  : selected.filter(value => value !== id))} />
+              {name}
+            </label>
           ))}
-          <option value="general">General enquiry</option>
-        </select>
-      </label>
+        </div>
+        {status === "missing-service" && !selected.length && (
+          <p className="form-error" role="alert">Select at least one service.</p>
+        )}
+      </fieldset>
       <label>
-        How can we help?
-        <textarea
-          name="message"
-          rows="3"
-          required
-          maxLength={2000}
-          placeholder="Tell us about your site, location and coverage needs."
-        />
+        Additional information (optional)
+        <textarea name="message" rows="3" maxLength={2000}
+          placeholder="What else would you like us to know?" />
       </label>
       {status === "error" && (
         <p className="form-error" role="alert">
@@ -155,7 +168,7 @@ function EnquiryForm({ selected, setSelected, status, setStatus }) {
 export default function SiteContent() {
   const dialog = useRef(null),
     [detail, setDetail] = useState(services[0]);
-  const [selected, setSelected] = useState(""),
+  const [selected, setSelected] = useState([]),
     [status, setStatus] = useState("idle");
   function open(s) {
     setDetail(s);
@@ -163,7 +176,7 @@ export default function SiteContent() {
   }
   function enquire() {
     dialog.current.close();
-    setSelected(detail.id);
+    setSelected(previous => previous.includes(detail.id) ? previous : [...previous, detail.id]);
     if (status === "success") setStatus("idle");
     window.location.hash = "enquiry";
     document.getElementById("enquiry")?.scrollIntoView({ block: "start" });
@@ -179,8 +192,8 @@ export default function SiteContent() {
             response tailored to your home or business.
           </p>
           <p className="service-promise">
-            We visit first, listen to what worries you, and recommend only what
-            your property needs.
+            We visit your site, listen to your needs, and assess the space to
+            recommend the best value option—giving you maximum benefit.
           </p>
           <div className="protection-grid">
             {protectionGroups.map(({ icon: Icon, title, copy, serviceIds }) => (
@@ -216,13 +229,17 @@ export default function SiteContent() {
               Based in <em>{company.city}.</em>
             </h2>
             <p>
-              From Mandava, our control room coordinates guarding and emergency
-              response for homes, retail premises and industrial sites. Our
-              promise is <em lang="sn">{company.motto}</em>
+              From Masvingo Road, Zvishavane, our control room coordinates guarding
+              and emergency response for homes, retail premises and industrial sites.
+            </p>
+            <p>
+              Our promise is in our name, Mchengeti, which means Mgcini or Keeper.
+              It is our name as well as our job and we know how to do it well.
             </p>
             <a className="text-link" href="#enquiry">
-              Talk to our team <ArrowUpRight size={16} />
+              Let’s talk about what matters to you. <ArrowUpRight size={16} />
             </a>
+            <p>Tell us about your home, business or mine, and we will prepare a quotation.</p>
           </div>
           <div className="coverage">
             <div className="coverage-heading">
