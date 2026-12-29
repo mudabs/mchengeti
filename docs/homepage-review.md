@@ -13,7 +13,7 @@ If the staging server has stopped, run `npm run dev -- --hostname 127.0.0.1 --po
 - [ ] [Our Protection](http://127.0.0.1:3001/#services) opens with “HOW WE SAFEGUARD YOUR LIFESTYLE” and “Complete protection, quietly handled.” The local 24/7 response introduction comes next.
 - [ ] “We visit your site, listen to your needs, and assess the space to recommend the best value option—giving you maximum benefit.” appears immediately before the four groups below.
 - [ ] Select any of the eight services, then choose “Enquire about this service”. Check the selected service in [the enquiry form](http://127.0.0.1:3001/#enquiry). No submission is needed.
-- [ ] [Harare expansion](http://127.0.0.1:3001/#harare) is described as coming soon. The control room address reads 6 Masvingo Road, Zvishavane.
+- [ ] [Harare expansion](http://127.0.0.1:3001/#harare) is described as coming soon. The control room address reads 6 Masvingo Road, Mandava, Zvishavane.
 
 - [ ] Check the grey and white panels, amber phone numbers, service buttons and quotation marks.
 - [ ] Check for Mgcini or Keeper in the promise and company sections and the calm, seated dog in Canine services.

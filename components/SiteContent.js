@@ -229,7 +229,7 @@ export default function SiteContent() {
               Based in <em>{company.city}.</em>
             </h2>
             <p>
-              From Masvingo Road, Zvishavane, our control room coordinates guarding
+              From Masvingo Road, Mandava, Zvishavane, our control room coordinates guarding
               and emergency response for homes, retail premises and industrial sites.
             </p>
             <p>
