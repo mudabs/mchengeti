@@ -4,22 +4,45 @@ import { useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
+  BellRing,
+  Cctv,
   Check,
-  Crosshair,
+  ClipboardCheck,
+  Info,
   MapPin,
-  Phone,
   MessageCircle,
-  ShieldCheck,
+  Phone,
+  UsersRound,
   X,
 } from "lucide-react";
-import {
-  additionalServices,
-  company,
-  guardingServices,
-  services,
-  testimonials,
-} from "../lib/company";
-import AwaySlideshow from "./AwaySlideshow";
+import { company, propertyTypes, services, testimonials } from "../lib/company";
+
+const protectionGroups = [
+  {
+    icon: UsersRound,
+    title: "Trusted Gate & Estate Presence",
+    copy: "Courteous, vetted guards who greet your family and guests warmly while keeping unwanted visitors out.",
+    serviceIds: ["standing-guards", "armed-guards", "canine-services"],
+  },
+  {
+    icon: BellRing,
+    title: "24/7 Alarm & Rapid Response",
+    copy: "Instant local backup stationed right here in Zvishavane—and soon Harare—ready to act in minutes.",
+    serviceIds: ["rapid-response", "alarm-systems"],
+  },
+  {
+    icon: Cctv,
+    title: "Smart Eyes on Your Property",
+    copy: "Discreet CCTV and access control set up so you never have to micromanage your own security.",
+    serviceIds: ["cctv-surveillance", "access-control"],
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Tailored Property Assessments",
+    copy: "We walk your home or business with you, spot vulnerabilities, and handle the entire security plan from day one.",
+    serviceIds: ["risk-assessment"],
+  },
+];
 
 function EnquiryForm({ selected, setSelected, status, setStatus }) {
   const busy = useRef(false);
@@ -27,10 +50,16 @@ function EnquiryForm({ selected, setSelected, status, setStatus }) {
     e.preventDefault();
     if (busy.current) return;
     const form = e.currentTarget;
+    if (!selected.length) {
+      setStatus("missing-service");
+      form.elements.namedItem("services")[0].focus();
+      return;
+    }
     busy.current = true;
     setStatus("sending");
     try {
-      const payload = Object.fromEntries(new FormData(form));
+      const fields = new FormData(form);
+      const payload = { ...Object.fromEntries(fields), services: selected };
       const response = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -38,7 +67,7 @@ function EnquiryForm({ selected, setSelected, status, setStatus }) {
       });
       if (!response.ok) throw new Error("Submission failed");
       form.reset();
-      setSelected("");
+      setSelected([]);
       setStatus("success");
     } catch {
       setStatus("error");
@@ -65,56 +94,63 @@ function EnquiryForm({ selected, setSelected, status, setStatus }) {
     <form className="enquiry-form" onSubmit={submit}>
       <div className="form-row">
         <label>
-          Your name
-          <input
-            name="name"
-            required
-            autoComplete="name"
-            placeholder="Full name"
-            maxLength={100}
-            pattern=".*\S.*"
-          />
+          First name
+          <input name="firstName" required autoComplete="given-name" maxLength={80} pattern=".*\S.*" />
+        </label>
+        <label>
+          Surname
+          <input name="surname" required autoComplete="family-name" maxLength={80} pattern=".*\S.*" />
+        </label>
+      </div>
+      <div className="form-row">
+        <label>
+          Phone number
+          <input type="tel" name="phone" required autoComplete="tel"
+            placeholder="+263 77 123 4567" maxLength={30}
+            pattern="(?=(?:[^0-9]*[0-9]){7,15}[^0-9]*$)\+?[0-9 \(\)\-]+"
+            title="Enter 7 to 15 digits, including the area or country code." />
         </label>
         <label>
           Email address
-          <input
-            type="email"
-            name="email"
-            required
-            autoComplete="email"
-            placeholder="you@example.com"
-            maxLength={254}
-          />
+          <input type="email" name="email" required autoComplete="email"
+            placeholder="you@example.com" maxLength={254} />
         </label>
       </div>
-      <label>
-        Service of interest
-        <select
-          name="service"
-          value={selected}
-          onChange={(e) => setSelected(e.target.value)}
-          required
-        >
-          <option value="" disabled>
-            Select a service
-          </option>
-          {services.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.name}
-            </option>
+      <div className="form-row">
+        <label>
+          Property address or area
+          <input name="address" required maxLength={200} pattern=".*\S.*" />
+        </label>
+        <label>
+          Type of property
+          <select name="propertyType" required defaultValue="">
+            <option value="" disabled>Select a property</option>
+            {propertyTypes.map(type => <option key={type}>{type}</option>)}
+          </select>
+        </label>
+      </div>
+      <fieldset className="service-choices">
+        <legend>Services required (select one or more)</legend>
+        <div>
+          {[...services, { id: "general", name: "General enquiry" }].map(({ id, name }) => (
+            <label key={id}>
+              <input type="checkbox" name="services" value={id}
+                checked={selected.includes(id)}
+                onChange={e => setSelected(e.target.checked
+                  ? [...selected, id]
+                  : selected.filter(value => value !== id))} />
+              {name}
+            </label>
           ))}
-          <option value="general">General enquiry</option>
-        </select>
-      </label>
+        </div>
+        {status === "missing-service" && !selected.length && (
+          <p className="form-error" role="alert">Select at least one service.</p>
+        )}
+      </fieldset>
       <label>
-        How can we help?
-        <textarea
-          name="message"
-          rows="3"
-          required
-          maxLength={2000}
-          placeholder="Tell us about your site, location and coverage needs."
-        />
+        Additional information (optional)
+        <textarea name="message" rows="3" maxLength={2000}
+          placeholder="What else would you like us to know?" />
       </label>
       {status === "error" && (
         <p className="form-error" role="alert">
@@ -132,7 +168,7 @@ function EnquiryForm({ selected, setSelected, status, setStatus }) {
 export default function SiteContent() {
   const dialog = useRef(null),
     [detail, setDetail] = useState(services[0]);
-  const [selected, setSelected] = useState(""),
+  const [selected, setSelected] = useState([]),
     [status, setStatus] = useState("idle");
   function open(s) {
     setDetail(s);
@@ -140,7 +176,7 @@ export default function SiteContent() {
   }
   function enquire() {
     dialog.current.close();
-    setSelected(detail.id);
+    setSelected(previous => previous.includes(detail.id) ? previous : [...previous, detail.id]);
     if (status === "success") setStatus("idle");
     window.location.hash = "enquiry";
     document.getElementById("enquiry")?.scrollIntoView({ block: "start" });
@@ -149,90 +185,61 @@ export default function SiteContent() {
     <div className="content">
       <section id="services" className="section services">
         <div className="container">
-          <div className="section-eyebrow">
-            <i className="slashes">///</i> OUR SERVICES
-          </div>
-          <div className="section-intro">
-            <h2>
-              Security services<span>.</span>
-            </h2>
-            <p>
-              Arrange an on-site guard, connect your alarm to the control room
-              or request a security assessment for your property.
-            </p>
-          </div>
-          <div className="service-grid">
-            {guardingServices.map((s) => (
-              <button
-                className="service-card"
-                key={s.id}
-                onClick={() => open(s)}
-                aria-label={"View " + s.name.toLowerCase() + " details"}
-              >
-                <div className="card-picture">
-                  <img
-                    src={s.image}
-                    alt={s.alt}
-                    loading="lazy"
-                    width="1080"
-                    height="720"
-                  />
+          <div className="section-eyebrow">HOW WE SAFEGUARD YOUR LIFESTYLE</div>
+          <h2>Complete protection, quietly handled.</h2>
+          <p className="service-lead">
+            Behind your peace of mind is a disciplined team and 24/7 local
+            response tailored to your home or business.
+          </p>
+          <p className="service-promise">
+            We visit your site, listen to your needs, and assess the space to
+            recommend the best value option—giving you maximum benefit.
+          </p>
+          <div className="protection-grid">
+            {protectionGroups.map(({ icon: Icon, title, copy, serviceIds }) => (
+              <article key={title}>
+                <Icon size={28} aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{copy}</p>
+                <div className="service-options">
+                  {services
+                    .filter((service) => serviceIds.includes(service.id))
+                    .map((service) => (
+                      <button
+                        type="button"
+                        key={service.id}
+                        aria-haspopup="dialog"
+                        onClick={() => open(service)}
+                      >
+                        {service.name}
+                        <ArrowUpRight size={16} aria-hidden="true" />
+                      </button>
+                    ))}
                 </div>
-                <div className="card-title">
-                  <h3>{s.name}</h3>
-                  <span className="round-arrow">
-                    <ArrowUpRight size={19} />
-                  </span>
-                </div>
-                <p>{s.summary}</p>
-              </button>
+              </article>
             ))}
-          </div>
-          <div className="additional-services">
-            <h3>Response, systems &amp; site assessments</h3>
-            <div className="service-thumbnails">
-              {additionalServices.map((service) => (
-                <button
-                  type="button"
-                  key={service.id}
-                  onClick={() => open(service)}
-                  aria-label={service.name}
-                >
-                  <img
-                    src={service.image}
-                    alt={service.alt}
-                    loading="lazy"
-                    width="960"
-                    height="640"
-                  />
-                  <span>
-                    {service.name}
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </span>
-                </button>
-              ))}
-            </div>
           </div>
         </div>
       </section>
-      <AwaySlideshow />
       <section id="about" className="section about">
         <div className="container about-grid">
           <div>
-            <div className="eyebrow">
-              <i className="slashes">///</i> ABOUT MCHENGETI
-            </div>
+            <div className="eyebrow">ABOUT MCHENGETI</div>
             <h2>
               Based in <em>{company.city}.</em>
             </h2>
             <p>
-              From Mandava, our control room coordinates guarding and emergency
-              response for homes, retail premises and industrial sites. Our
-              promise is <em lang="sn">{company.motto}</em>
+              From Masvingo Road, Mandava, Zvishavane, our control room coordinates guarding
+              and emergency response for homes, retail premises and industrial sites.
+            </p>
+            <p>
+              Our promise is in our name, Mchengeti, which means Mgcini or Keeper.
+              It is our name as well as our job and we know how to do it well.
             </p>
             <a className="text-link" href="#enquiry">
-              Talk to our team <ArrowUpRight size={16} />
+              Let’s talk about what matters to you. <ArrowUpRight size={16} />
             </a>
+            <p>Tell us about your home, business or mine, and we will prepare a quotation.</p>
           </div>
           <div className="coverage">
             <div className="coverage-heading">
@@ -242,10 +249,14 @@ export default function SiteContent() {
               {company.coverage.map((area) => (
                 <li key={area}>
                   {area}
-                  <Crosshair size={16} aria-hidden="true" />
+                  <Check size={16} aria-hidden="true" />
                 </li>
               ))}
             </ul>
+            <p id="harare">
+              <strong>Coming soon to Harare.</strong>{" "}
+              <a href="#enquiry">Register your interest</a>
+            </p>
             <a className="text-link coverage-more" href="#enquiry">
               Outside these areas? Ask the team <ArrowUpRight size={16} />
             </a>
@@ -293,9 +304,7 @@ export default function SiteContent() {
       >
         <div className="container">
           <div className="testimonial-heading">
-            <div className="section-eyebrow">
-              <i className="slashes">///</i> TESTIMONIALS
-            </div>
+            <div className="section-eyebrow">TESTIMONIALS</div>
             <h2 id="testimonials-title">What Our Clients Say</h2>
             <p>
               Trusted by homeowners, shop owners and businesses across
@@ -321,9 +330,7 @@ export default function SiteContent() {
       <section id="enquiry" className="section enquiry">
         <div className="container enquiry-grid">
           <div>
-            <div className="section-eyebrow">
-              <i className="slashes">///</i> CONTACT
-            </div>
+            <div className="section-eyebrow">CONTACT</div>
             <h2>
               Make an enquiry<span>.</span>
             </h2>
@@ -405,7 +412,7 @@ export default function SiteContent() {
           )}
           <div className="detail-content">
             <div className="section-eyebrow">
-              <ShieldCheck size={16} /> SERVICE DETAILS
+              <Info size={16} aria-hidden="true" /> SERVICE DETAILS
             </div>
             <h2 id="service-name">{detail.name}</h2>
             <p>{detail.description}</p>
